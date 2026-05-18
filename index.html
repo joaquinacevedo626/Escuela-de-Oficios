@@ -1,112 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Escuela de Oficio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0a0a0a;
-      color: white;
-      text-align: center;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escuela de Oficios | Inscripciones Abiertas</title>
+    <meta
+      name="description"
+      content="Escuela de Oficios en Orán, Salta. Inscribite a cursos presenciales y reservá tu lugar con una seña de ARS 15.000."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content container">
+        <p class="badge">Inscripciones abiertas</p>
+        <h1>Escuela de Oficios</h1>
+        <p class="hero__subtitle">
+          Formate para trabajar con cursos <strong>100% presenciales</strong> en
+          Orán, Salta.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#cursos">Ver cursos</a>
+          <a class="btn btn--ghost" href="#inscripcion">Quiero inscribirme</a>
+        </div>
+      </div>
+    </header>
 
-    .hero {
-      min-height: 100vh;
-      padding: 40px 20px;
-      background: linear-gradient(135deg, #000, #1a1a1a);
-    }
+    <main>
+      <section class="section container" id="cursos">
+        <h2>Elegí tu oficio</h2>
+        <p class="section__lead">
+          Seleccioná el curso que te interese y reservá tu vacante online.
+        </p>
 
-    h1 {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
+        <div class="cards">
+          <article class="card card--highlight">
+            <h3>Peluquería Profesional</h3>
+            <p>Primer curso habilitado para inscripción inmediata.</p>
+            <ul>
+              <li>Modalidad: presencial</li>
+              <li>Dirección: Alvarado 677, Orán - Salta</li>
+              <li>Seña para reservar: ARS 15.000</li>
+            </ul>
+            <a class="btn btn--primary" href="#inscripcion">Inscribirme ahora</a>
+          </article>
 
-    h2 {
-      font-size: 28px;
-      margin-bottom: 20px;
-      color: #f5c542;
-    }
+          <article class="card card--disabled">
+            <h3>Electricidad Domiciliaria</h3>
+            <p>Próximamente</p>
+          </article>
 
-    p {
-      font-size: 18px;
-      color: #ddd;
-      max-width: 700px;
-      margin: 10px auto;
-      line-height: 1.6;
-    }
+          <article class="card card--disabled">
+            <h3>Reparación de Celulares</h3>
+            <p>Próximamente</p>
+          </article>
+        </div>
+      </section>
 
-    img {
-      width: 90%;
-      max-width: 450px;
-      border-radius: 20px;
-      margin: 30px auto;
-      display: block;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
+      <section class="section section--contrast" id="inscripcion">
+        <div class="container grid">
+          <div>
+            <h2>Inscripción al curso de Peluquería</h2>
+            <p>
+              Completá tus datos para registrarte y aboná la seña de
+              <strong>ARS 15.000</strong> para confirmar tu lugar.
+            </p>
+            <p>
+              <strong>Lugar del curso:</strong> Alvarado 677, Orán - Salta
+              <br />
+              <strong>Teléfono de contacto:</strong>
+              <a href="tel:+543878445530">3878445530</a>
+            </p>
+          </div>
 
-    .card {
-      background: rgba(255,255,255,0.08);
-      padding: 25px;
-      border-radius: 20px;
-      margin: 20px auto;
-      max-width: 500px;
-    }
+          <form class="form" id="inscripcionForm">
+            <label>
+              Nombre y apellido
+              <input type="text" name="nombre" required />
+            </label>
 
-    .price {
-      font-size: 24px;
-      font-weight: bold;
-      color: #f5c542;
-    }
+            <label>
+              Correo electrónico
+              <input type="email" name="email" required />
+            </label>
 
-    .btn {
-      display: inline-block;
-      margin-top: 25px;
-      background: #25D366;
-      color: white;
-      text-decoration: none;
-      padding: 18px 35px;
-      border-radius: 14px;
-      font-size: 20px;
-      font-weight: bold;
-    }
+            <label>
+              Curso
+              <select name="curso" required>
+                <option value="Peluquería Profesional" selected>
+                  Peluquería Profesional
+                </option>
+              </select>
+            </label>
 
-    .btn:hover {
-      opacity: 0.9;
-    }
+            <div class="payment-box">
+              <p><strong>Seña:</strong> ARS 15.000</p>
+              <button type="submit" class="btn btn--primary btn--full">
+                Pagar seña e inscribirme
+              </button>
+              <small>
+                Demo funcional: el formulario registra tu preinscripción y
+                simula el pago de la seña. Se puede integrar Mercado Pago/Stripe
+                en el siguiente paso.
+              </small>
+            </div>
 
-    .address {
-      margin-top: 30px;
-      font-size: 16px;
-      color: #bbb;
-    }
-  </style>
-</head>
-<body>
-  <section class="hero">
-    <h1>Escuela de Oficio</h1>
-    <h2>Curso de Corte Masculino</h2>
+            <p class="form__message" id="formMessage" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
 
-    <p>
-      Aprendé técnicas modernas de barbería, fades, degradados y perfilado profesional.
-      Curso presencial de <strong>3 meses</strong>.
-    </p>
+    <footer class="footer">
+      <div class="container">
+        <p>Escuela de Oficios • Alvarado 677, Orán - Salta</p>
+        <p>Tel: <a href="tel:+543878445530">3878445530</a></p>
+      </div>
+    </footer>
 
-    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=80" alt="Corte masculino profesional">
-
-    <div class="card">
-      <p class="price">Reserva tu lugar: $15.000</p>
-      <p>Costo del curso: $80.000 por mes</p>
-      <p>Duración: 3 meses</p>
-    </div>
-
-    <a class="btn" href="https://wa.me/5493878445530?text=Hola,%20quiero%20reservar%20mi%20lugar%20para%20el%20curso%20de%20barber%C3%ADa.%20%C2%BFHay%20cupos%20disponibles?" target="_blank">
-      Reservar por WhatsApp
-    </a>
-
-    <p class="address">📍 Alvarado 677, Orán - Salta</p>
-  </section>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
