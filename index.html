@@ -1,94 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Escuela de Oficios | Cursos Presenciales en Orán</title>
-    <meta name="description" content="Escuela de Oficios en Orán, Salta. Elegí tu curso presencial. Inscripción abierta para Peluquería con seña online de ARS 15.000." />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container hero__content">
-        <p class="tag">Escuela de Oficios • Formación Presencial</p>
-        <h1>Aprendé un oficio con salida laboral</h1>
-        <p>Elegí el curso que más te guste. Hoy ya podés inscribirte a <strong>Peluquería Profesional</strong>.</p>
-        <a class="btn btn--primary" href="#cursos">Ver oficios disponibles</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escuela de Oficios | Cursos Presenciales</title>
+  <meta name="description" content="Escuela de Oficios en Orán, Salta. Elegí tu curso presencial e inscribite con seña de ARS 15.000 para Peluquería." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Escuela de Oficios</p>
+      <h1>Capacitación presencial para tu próxima salida laboral</h1>
+      <p class="hero-text">Elegí el oficio que te interese, conocé el programa y reservá tu vacante.</p>
+      <a class="btn" href="#cursos">Ver cursos</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="cursos" class="section container">
+      <h2>Seleccioná tu oficio</h2>
+      <p class="muted">Podés explorar cada curso y avanzar a inscripción cuando esté habilitado.</p>
+
+      <div class="course-grid" id="courseGrid">
+        <button class="course-card active" type="button" data-id="peluqueria">
+          <h3>Peluquería Profesional</h3>
+          <span class="pill open">Inscripción abierta</span>
+        </button>
+        <button class="course-card" type="button" data-id="electricidad">
+          <h3>Electricidad Domiciliaria</h3>
+          <span class="pill">Próximamente</span>
+        </button>
+        <button class="course-card" type="button" data-id="gastronomia">
+          <h3>Gastronomía Básica</h3>
+          <span class="pill">Próximamente</span>
+        </button>
       </div>
-    </header>
 
-    <main>
-      <section id="cursos" class="section container">
-        <h2>Oficios y cursos</h2>
-        <p class="lead">Seleccioná un curso para ver su información.</p>
+      <article class="detail" id="courseDetail"></article>
+    </section>
 
-        <div class="courses" id="courseList">
-          <button class="course-card is-active" data-course="peluqueria" type="button">
-            <h3>Peluquería Profesional</h3>
-            <p>Inscripción abierta</p>
-          </button>
-          <button class="course-card" data-course="electricidad" type="button">
-            <h3>Electricidad Domiciliaria</h3>
-            <p>Próximamente</p>
-          </button>
-          <button class="course-card" data-course="manicuria" type="button">
-            <h3>Manicuría</h3>
-            <p>Próximamente</p>
-          </button>
+    <section id="inscripcion" class="section alt">
+      <div class="container split">
+        <div>
+          <h2>Inscripción curso de Peluquería</h2>
+          <p>Dejá tu correo y reservá tu cupo con una seña online de <strong>ARS 15.000</strong>.</p>
+          <ul class="info">
+            <li><strong>Dirección del curso:</strong> Alvarado 677, Orán - Salta</li>
+            <li><strong>Teléfono:</strong> <a href="tel:+543878445530">3878445530</a></li>
+            <li><strong>Modalidad:</strong> Presencial</li>
+          </ul>
         </div>
 
-        <article class="course-detail" id="courseDetail"></article>
-      </section>
+        <form id="inscripcionForm" class="form">
+          <label>Nombre completo
+            <input type="text" name="nombre" required>
+          </label>
 
-      <section id="inscripcion" class="section section--alt">
-        <div class="container split">
-          <div>
-            <h2>Inscripción online</h2>
-            <p>Dejá tu correo y reservá tu vacante con una seña de <strong>ARS 15.000</strong>.</p>
-            <ul class="contact-list">
-              <li><strong>Dirección:</strong> Alvarado 677, Orán - Salta</li>
-              <li><strong>Teléfono:</strong> <a href="tel:+543878445530">3878445530</a></li>
-              <li><strong>Modalidad:</strong> Presencial</li>
-            </ul>
+          <label>Correo electrónico
+            <input type="email" name="email" required>
+          </label>
+
+          <label>Curso
+            <select name="curso" required>
+              <option value="Peluquería Profesional">Peluquería Profesional</option>
+            </select>
+          </label>
+
+          <div class="deposito">
+            <p><strong>Seña obligatoria:</strong> ARS 15.000</p>
+            <small>Checkout demo de reserva. Siguiente paso: integrar Mercado Pago para cobro real.</small>
           </div>
 
-          <form id="inscripcionForm" class="form">
-            <label>
-              Nombre y apellido
-              <input type="text" name="nombre" required />
-            </label>
-
-            <label>
-              Correo electrónico
-              <input type="email" name="email" required />
-            </label>
-
-            <label>
-              Curso
-              <select name="curso" id="cursoSelect" required>
-                <option value="Peluquería Profesional" selected>Peluquería Profesional</option>
-              </select>
-            </label>
-
-            <div class="deposit-box">
-              <p><strong>Seña de inscripción:</strong> ARS 15.000</p>
-              <small>Pago online de reserva (demo). Se puede integrar Mercado Pago en el siguiente paso.</small>
-            </div>
-
-            <button class="btn btn--primary btn--block" type="submit">Pagar seña e inscribirme</button>
-            <p id="formMessage" class="form-message" role="status"></p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <p>Escuela de Oficios • Alvarado 677, Orán - Salta</p>
-        <p>Consultas: <a href="tel:+543878445530">3878445530</a></p>
+          <button type="submit" class="btn">Pagar seña e inscribirme</button>
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
       </div>
-    </footer>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
-  </body>
+  <footer class="footer">
+    <div class="container">
+      <p>Escuela de Oficios • Alvarado 677, Orán - Salta</p>
+      <p>Consultas: <a href="tel:+543878445530">3878445530</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
