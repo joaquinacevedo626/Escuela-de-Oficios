@@ -1,23 +1,71 @@
+const courseData = {
+  peluqueria: {
+    titulo: 'Peluquería Profesional',
+    estado: 'Inscripción abierta',
+    detalle: 'Curso presencial para iniciar desde cero y aprender técnicas profesionales de corte, lavado y peinado.',
+    vacantes: 'Vacantes limitadas',
+    inscribible: true,
+  },
+  electricidad: {
+    titulo: 'Electricidad Domiciliaria',
+    estado: 'Próximamente',
+    detalle: 'Instalaciones básicas, seguridad eléctrica y mantenimiento del hogar.',
+    vacantes: 'Apertura próximamente',
+    inscribible: false,
+  },
+  manicuria: {
+    titulo: 'Manicuría',
+    estado: 'Próximamente',
+    detalle: 'Técnicas de cuidado, esmaltado y diseño de uñas para emprendimiento.',
+    vacantes: 'Apertura próximamente',
+    inscribible: false,
+  },
+};
+
+const cards = document.querySelectorAll('.course-card');
+const detail = document.getElementById('courseDetail');
+const courseSelect = document.getElementById('cursoSelect');
+
+function renderCourse(id) {
+  const course = courseData[id];
+  detail.innerHTML = `
+    <h3>${course.titulo}</h3>
+    <p><strong>Estado:</strong> ${course.estado}</p>
+    <p>${course.detalle}</p>
+    <p><strong>${course.vacantes}</strong></p>
+    ${course.inscribible ? '<a class="btn btn--primary" href="#inscripcion">Ir a inscripción</a>' : ''}
+  `;
+}
+
+cards.forEach((card) => {
+  card.addEventListener('click', () => {
+    cards.forEach((item) => item.classList.remove('is-active'));
+    card.classList.add('is-active');
+    renderCourse(card.dataset.course);
+  });
+});
+
+renderCourse('peluqueria');
+
 const form = document.getElementById('inscripcionForm');
-const message = document.getElementById('formMessage');
+const formMessage = document.getElementById('formMessage');
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
 
-  const data = new FormData(form);
   const payload = {
-    nombre: data.get('nombre'),
-    email: data.get('email'),
-    curso: data.get('curso'),
-    montoSenia: 15000,
-    fecha: new Date().toISOString(),
+    nombre: form.nombre.value.trim(),
+    email: form.email.value.trim(),
+    curso: courseSelect.value,
+    senia: 15000,
+    createdAt: new Date().toISOString(),
   };
 
-  const inscripciones = JSON.parse(localStorage.getItem('inscripciones') || '[]');
-  inscripciones.push(payload);
-  localStorage.setItem('inscripciones', JSON.stringify(inscripciones));
+  const prev = JSON.parse(localStorage.getItem('preinscripciones') || '[]');
+  prev.push(payload);
+  localStorage.setItem('preinscripciones', JSON.stringify(prev));
 
-  message.textContent = `¡Gracias ${payload.nombre}! Tu preinscripción quedó registrada y la seña de ARS 15.000 fue iniciada.`;
-  message.style.color = '#1a7f37';
+  formMessage.textContent = `¡Gracias ${payload.nombre}! Registramos tu inscripción a ${payload.curso}. Iniciamos la seña de ARS 15.000.`;
+  formMessage.style.color = '#166534';
   form.reset();
 });

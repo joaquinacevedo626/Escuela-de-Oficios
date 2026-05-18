@@ -1,168 +1,106 @@
 :root {
-  --bg: #fffaf5;
-  --text: #1f1f1f;
-  --primary: #c44d00;
-  --primary-dark: #993b00;
+  --bg: #f8f7f4;
+  --text: #1f2937;
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
   --card: #ffffff;
-  --muted: #6b6b6b;
+  --border: #dbe1ea;
 }
 
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
   background: var(--bg);
+  color: var(--text);
   line-height: 1.5;
 }
-
-.container {
-  width: min(1100px, 92%);
-  margin-inline: auto;
-}
+.container { width: min(1050px, 92%); margin-inline: auto; }
 
 .hero {
-  background: linear-gradient(120deg, #2f1300, #5b2300);
+  background: linear-gradient(135deg, #0b1220, #1d4ed8);
   color: #fff;
-  padding: 5rem 0;
+  padding: 4.5rem 0;
 }
+.hero__content { max-width: 760px; }
+.tag { opacity: 0.9; font-weight: 600; }
+h1,h2,h3 { margin-top: 0; }
 
-.badge {
-  display: inline-block;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-h1,
-h2,
-h3 {
-  margin-top: 0;
-}
-
-.hero__subtitle {
-  max-width: 60ch;
-}
-
-.hero__actions {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
+.section { padding: 3.2rem 0; }
+.lead { color: #4b5563; }
 
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.2rem;
-  border-radius: 0.5rem;
-  text-decoration: none;
   border: 0;
-  cursor: pointer;
+  text-decoration: none;
   font-weight: 700;
-}
-
-.btn--primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn--primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn--ghost {
-  background: transparent;
-  border: 1px solid #fff;
-  color: #fff;
-}
-
-.section {
-  padding: 4rem 0;
-}
-
-.section__lead {
-  color: var(--muted);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1.2rem;
-}
-
-.card {
-  background: var(--card);
-  border-radius: 0.8rem;
-  padding: 1.2rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.card--highlight {
-  border: 2px solid #ffbb8f;
-}
-
-.card--disabled {
-  opacity: 0.65;
-}
-
-.section--contrast {
-  background: #fff;
-}
-
-.grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-
-.form {
-  background: #fff8f0;
-  border: 1px solid #ffd8bb;
-  border-radius: 0.8rem;
-  padding: 1rem;
-}
-
-.form label {
-  display: block;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-}
-
-input,
-select {
-  width: 100%;
-  margin-top: 0.3rem;
-  padding: 0.65rem;
-  border: 1px solid #d5b79f;
-  border-radius: 0.4rem;
-}
-
-.payment-box {
-  background: #fff;
-  border: 1px dashed #e39e71;
+  padding: 0.78rem 1rem;
   border-radius: 0.6rem;
+  cursor: pointer;
+}
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: var(--primary-dark); }
+.btn--block { width: 100%; }
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.course-card {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  padding: 1rem;
+  cursor: pointer;
+}
+.course-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+}
+
+.course-detail {
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
   padding: 1rem;
 }
 
-.btn--full {
+.section--alt { background: #eef2ff; }
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.2rem;
+}
+.contact-list { padding-left: 1.1rem; }
+.form {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  padding: 1rem;
+}
+label { display:block; font-weight: 600; margin-bottom: .8rem; }
+input, select {
   width: 100%;
+  margin-top: .3rem;
+  padding: .6rem;
+  border: 1px solid #c7d2e0;
+  border-radius: .45rem;
 }
-
-.form__message {
-  margin-top: 0.75rem;
-  font-weight: 700;
+.deposit-box {
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  padding: .8rem;
+  border-radius: .6rem;
+  margin-bottom: .8rem;
 }
+.form-message { font-weight: 700; min-height: 1.4rem; }
 
 .footer {
-  background: #2a1200;
+  padding: 1.4rem 0;
+  background: #0f172a;
   color: #fff;
-  padding: 1.5rem 0;
 }
-
-.footer a {
-  color: #ffd4b5;
-}
+.footer a { color: #bfdbfe; }
